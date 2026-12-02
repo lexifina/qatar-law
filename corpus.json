@@ -1,0 +1,17 @@
+{
+ "corpus": "qa/national/acts",
+ "path": "qatar/national/acts",
+ "acts": 1714,
+ "future_branch": "future",
+ "publisher": "Al Meezan (Ministry of Justice, State of Qatar)",
+ "name": "Qatar",
+ "code": "QA",
+ "language": "ar",
+ "coverage": "1714 acts, 1722 dated versions from 1961-01-02 to 2026-10-17",
+ "history": "in-force",
+ "history_from": "1961-01-02",
+ "record_to": "2026-11-06",
+ "checked_on": "2026-11-06",
+ "record_note": "Publisher: Al Meezan (Ministry of Justice, State of Qatar).",
+ "in_force_trailer": "In-force"
+}
