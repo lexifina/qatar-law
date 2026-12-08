@@ -6,5 +6,12 @@ excludes legislation and its official translations from protection. Al Meezan's 
 may not be copied or reproduced without prior written permission. Both are recorded here; the text is published
 under the Article 4(1) exemption and will be withdrawn on request.
 
+Court decisions (الأحكام/): Court of Cassation rulings and Investment and Trade Court judgments are
+official texts published by the Ministry of Justice on Al Meezan (almeezan.qa, public API
+api.moj.gov.qa); Qatar International Court judgments are the court's sealed judgments published on
+www.qicdrc.gov.qa. Court rulings are official documents excluded from copyright protection (Law No. 7
+of 2002 on copyright and related rights). Personal-status, juvenile and sexual-offence rulings are not
+published. No court endorses this repository.
+
 Lexifina's own contributions (the arrangement of the history, the commit messages, the tables and the
 tools) are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
