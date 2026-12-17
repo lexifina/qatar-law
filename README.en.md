@@ -13,7 +13,7 @@ Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git h
 
 **What is in it now:** the Constitution and 1,713 acts from Al Meezan, the Ministry of Justice's legal portal, with their versions (581 laws, 125 decree-laws, 300 Amiri decisions and 707 Council of Ministers decisions); 5,003 further decrees and decisions from Al Meezan, 1963 to 2026, one file each, in `decree/`, `emiri-decision/`, `cabinet-decision/`, `decision/`, `ministerial-decision/`, `prime-minister-decision/` and `public-prosecutor-decision/`; and 943 judgments of the Qatar International Court (2009-2026). [`data/laws.csv`](data/laws.csv) lists the 1,713 acts with their pages on Al Meezan; [`data/versions.json`](data/versions.json) their versions.
 
-Each act is a folder `<kind>/<year>/<kind>-<year>-<number>/`, with one file per article (`law/2004/law-2004-14/` is قانون العمل, the Labour Law, Law No. 14 of 2004, and `law/2004/law-2004-14/art-079.md` its Article 79, on annual leave); the first three acts recorded keep their own names: [`dustur/`](dustur/) (the Constitution), [`qanun-al-uqubat/`](qanun-al-uqubat/) (the Penal Code, Law No. 11 of 2004) and [`himayat-al-bayanat-al-shakhsiya/`](himayat-al-bayanat-al-shakhsiya/) (Law No. 13 of 2016 on personal data). Each folder's `README.md` lists its articles.
+Each act is a folder `<kind>/<year>/<kind>-<year>-<number>/`, with one file per article (`law/2004/law-2004-14/` is قانون العمل, the Labour Law, Law No. 14 of 2004, and `law/2004/law-2004-14/art-079.md` its Article 79, on annual leave); the first three acts recorded keep their own names under their kind and year: [`constitution/2004/dustur/`](constitution/2004/dustur/) (the Constitution), [`law/2004/qanun-al-uqubat/`](law/2004/qanun-al-uqubat/) (the Penal Code, Law No. 11 of 2004) and [`law/2016/himayat-al-bayanat-al-shakhsiya/`](law/2016/himayat-al-bayanat-al-shakhsiya/) (Law No. 13 of 2016 on personal data). Each folder's `README.md` lists its articles.
 
 The text is in Arabic, the authoritative text, as Al Meezan publishes it. Al Meezan's English translations are partial and unofficial and are not part of this record. The Qatar International Court's judgments are in English, as the court publishes them.
 
@@ -21,9 +21,9 @@ The text is in Arabic, the authoritative text, as Al Meezan publishes it. Al Mee
 
 | Question | Command |
 | --- | --- |
-| Every change to Article 333 of the Penal Code (privacy) | `git log -p --word-diff -- qanun-al-uqubat/art-333.md` |
-| Which law wrote each line of Article 333? | `git blame qanun-al-uqubat/art-333.md` |
-| Every version of the Penal Code, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- qanun-al-uqubat ":^qanun-al-uqubat/README.md"` |
+| Every change to Article 333 of the Penal Code (privacy) | `git log -p --word-diff --follow -- law/2004/qanun-al-uqubat/art-333.md` |
+| Which law wrote each line of Article 333? | `git blame law/2004/qanun-al-uqubat/art-333.md` |
+| Every version of the Penal Code, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- law/2004/qanun-al-uqubat qanun-al-uqubat ":^*/README.md"` |
 | Article 333 as in force on 1 January 2015 | `python tools/on.py 2015-01-01 qanun-al-uqubat art-333` |
 
 **Outside git**, we also host this record publicly, for free:
@@ -40,7 +40,7 @@ Both assistants read the record through the free Global law connector (MCP, `htt
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add qatar/national/acts
-python3 tools/law.py show 2026-01-01 qatar/national/acts/qanun-al-uqubat/art-333.md
+python3 tools/law.py show 2026-01-01 qatar/national/acts/law/2004/qanun-al-uqubat/art-333.md
 ```
 
 Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
