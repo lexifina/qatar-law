@@ -13,7 +13,7 @@
 
 **ما يحتويه الآن:** الدستور و1,713 تشريعًا من الميزان، البوابة القانونية لوزارة العدل، بنسخها (581 قانونًا، و125 مرسومًا بقانون، و300 قرار أميري، و707 قرارات لمجلس الوزراء)؛ و5,003 مراسيم وقرارات أخرى من الميزان، من 1963 إلى 2026، ملف واحد لكل منها، في `decree/` و`emiri-decision/` و`cabinet-decision/` و`decision/` و`ministerial-decision/` و`prime-minister-decision/` و`public-prosecutor-decision/`؛ و943 حكمًا لمحكمة قطر الدولية (2009-2026). يسرد [`data/laws.csv`](data/laws.csv) التشريعات الـ1,713 مع صفحاتها على الميزان؛ ويسرد [`data/versions.json`](data/versions.json) نسخها.
 
-كل تشريع مجلد `<kind>/<year>/<kind>-<year>-<number>/`، فيه ملف واحد لكل مادة (`law/2004/law-2004-14/` هو قانون العمل، القانون رقم (14) لسنة 2004، و`law/2004/law-2004-14/art-079.md` هي المادة 79 منه، بشأن الإجازة السنوية)؛ وتحتفظ التشريعات الثلاثة الأولى المسجلة بأسمائها الخاصة: [`dustur/`](dustur/) (الدستور)، و[`qanun-al-uqubat/`](qanun-al-uqubat/) (قانون العقوبات، القانون رقم (11) لسنة 2004)، و[`himayat-al-bayanat-al-shakhsiya/`](himayat-al-bayanat-al-shakhsiya/) (القانون رقم (13) لسنة 2016 بشأن حماية خصوصية البيانات الشخصية). ويسرد `README.md` في كل مجلد مواده.
+كل تشريع مجلد `<kind>/<year>/<kind>-<year>-<number>/`، فيه ملف واحد لكل مادة (`law/2004/law-2004-14/` هو قانون العمل، القانون رقم (14) لسنة 2004، و`law/2004/law-2004-14/art-079.md` هي المادة 79 منه، بشأن الإجازة السنوية)؛ وتحتفظ التشريعات الثلاثة الأولى المسجلة بأسمائها الخاصة تحت نوعها وسنتها: [`constitution/2004/dustur/`](constitution/2004/dustur/) (الدستور)، و[`law/2004/qanun-al-uqubat/`](law/2004/qanun-al-uqubat/) (قانون العقوبات، القانون رقم (11) لسنة 2004)، و[`law/2016/himayat-al-bayanat-al-shakhsiya/`](law/2016/himayat-al-bayanat-al-shakhsiya/) (القانون رقم (13) لسنة 2016 بشأن حماية خصوصية البيانات الشخصية). ويسرد `README.md` في كل مجلد مواده.
 
 النص باللغة العربية، وهو النص المعتمد، كما ينشره الميزان. والترجمات الإنجليزية في الميزان جزئية وغير رسمية، وليست جزءًا من هذا السجل. وأحكام محكمة قطر الدولية باللغة الإنجليزية، كما تنشرها المحكمة.
 
@@ -21,9 +21,9 @@
 
 | السؤال | الأمر |
 | --- | --- |
-| كل تعديل طرأ على المادة 333 من قانون العقوبات (الخصوصية) | `git log -p --word-diff -- qanun-al-uqubat/art-333.md` |
-| أي قانون كتب كل سطر من المادة 333؟ | `git blame qanun-al-uqubat/art-333.md` |
-| كل نسخ قانون العقوبات، مع يوم نفاذ كل منها | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- qanun-al-uqubat ":^qanun-al-uqubat/README.md"` |
+| كل تعديل طرأ على المادة 333 من قانون العقوبات (الخصوصية) | `git log -p --word-diff --follow -- law/2004/qanun-al-uqubat/art-333.md` |
+| أي قانون كتب كل سطر من المادة 333؟ | `git blame law/2004/qanun-al-uqubat/art-333.md` |
+| كل نسخ قانون العقوبات، مع يوم نفاذ كل منها | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- law/2004/qanun-al-uqubat qanun-al-uqubat ":^*/README.md"` |
 | المادة 333 كما كانت نافذة في 1 يناير 2015 | `python tools/on.py 2015-01-01 qanun-al-uqubat art-333` |
 
 **خارج git**، نستضيف هذا السجل أيضًا للعموم مجانًا:
@@ -40,7 +40,7 @@
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add qatar/national/acts
-python3 tools/law.py show 2026-01-01 qatar/national/acts/qanun-al-uqubat/art-333.md
+python3 tools/law.py show 2026-01-01 qatar/national/acts/law/2004/qanun-al-uqubat/art-333.md
 ```
 
 عند فتح النسخة المستنسخة في Claude Code أو Cursor أو VS Code أو Codex، تشغّل أيضًا خادم MCP محليًا بالأدوات نفسها ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
