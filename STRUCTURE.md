@@ -16,7 +16,8 @@ law/2016/himayat-al-bayanat-al-shakhsiya/
 الأحكام/<court>/                         Judgments (Court of Cassation, Investment and Trade Court, Qatar International Court)
 الاتفاقيات-الدولية/<year>/               International agreements
 الفتاوى-القانونية/<year>/                Legal opinions
-data/                                   Tables and renames.json (each moved folder and its folder now)
+data/                                   Tables, renames.json (each moved folder and its folder now) and
+                                        paths.json (the 2026-12-17 moves, for the shared publisher)
 tools/                                  on.py (the law on a day) and the builder's scripts
 vulnerabilities/, visualisations/       global-law's detectors and charts
 ```
