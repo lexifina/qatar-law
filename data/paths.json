@@ -1,0 +1,24 @@
+{
+"layout": "<kind>/<year>/<act>/",
+"since": "2026-12-17",
+"note": "paths holds the three folders moved by the layout move of 2026-12-17 (dustur, qanun-al-uqubat, himayat-al-bayanat-al-shakhsiya). The 1,711 moved on 2026-12-03 are in data/renames.json, which tools/on.py reads; the builder has written those folders under their kind and year ever since, so they are not in paths. place gives a new <kind>-<year>-<number> act its <kind>/<year>/ folder (first match wins).",
+"carry": [
+"data/renames.json",
+"tools/on.py"
+],
+"place": [
+[
+"(cabinet-decision|emiri-decision)-[a-z-]+?-(\\d{4})-\\d+[a-z0-9-]*",
+"\\1/\\2/\\g<0>"
+],
+[
+"([a-z][a-z-]*?)-(\\d{4})-(\\d+[a-z0-9-]*)",
+"\\1/\\2/\\g<0>"
+]
+],
+"paths": {
+"dustur": "constitution/2004/dustur",
+"himayat-al-bayanat-al-shakhsiya": "law/2016/himayat-al-bayanat-al-shakhsiya",
+"qanun-al-uqubat": "law/2004/qanun-al-uqubat"
+}
+}
